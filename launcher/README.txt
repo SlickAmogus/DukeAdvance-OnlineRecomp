@@ -19,7 +19,7 @@ Starting
 
 The launcher checks for a new build every time it opens; press Update to
 install it. Your settings, saves, ROM and BIOS are kept. Everyone in a
-match needs the same build. Click the launcher's background to change it.
+match needs the same build.
 
 In the game: Esc opens the options menu, Alt+Enter toggles fullscreen.
 Controls and everything else:

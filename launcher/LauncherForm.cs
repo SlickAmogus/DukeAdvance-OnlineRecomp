@@ -172,14 +172,6 @@ namespace DukeAdvanceLauncher
                 int w = P(400), h = w * _scene.Logo.Height / _scene.Logo.Width;
                 g.DrawImage(_scene.Logo, new Rectangle(P(28), (P(188) - h) / 2, w, h));
             }
-            using (var f = new Font("Segoe UI", 8.5f))
-            {
-                const string credit = "Click the background to change it";
-                var size = g.MeasureString(credit, f);
-                float x = ClientSize.Width - P(28) - size.Width, y = _updateBox.Top - size.Height - P(6);
-                using (var sh = new SolidBrush(Color.FromArgb(200, 0, 0, 0))) g.DrawString(credit, f, sh, x + 1, y + 1);
-                using (var b = new SolidBrush(Color.FromArgb(220, 236, 234, 226))) g.DrawString(credit, f, b, x, y);
-            }
         }
 
         // ── ROM and BIOS ───────────────────────────────────────────────────
@@ -377,7 +369,6 @@ namespace DukeAdvanceLauncher
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer, true);
             BackColor = Color.Black;
-            Cursor = Cursors.Hand;
             Logo = LoadResource("logo.png");
             // Pixel art: each tile scaled whole with nearest neighbour and
             // darkened once here rather than on every frame.

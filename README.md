@@ -26,7 +26,7 @@ too) and copies them into the folder; neither is in the download. It also
 holds your online name, the room server, the screen mode and mouse aim, and
 it checks for a newer build every time it opens: **Update** installs it and
 keeps your settings, saves, ROM and BIOS. Everyone in a match needs the same
-build. Click the launcher's background to change its tile.
+build.
 
 To make a release: build the game (`.\build.ps1 -RealBios`), write
 `release-notes\<tag>.md`, then `.\tools\release.ps1 -Tag v0.1.0 -Publish`. It
