@@ -20,3 +20,7 @@ __pycache__/
 *.zip
 server/duke_server.txt
 recomp_coverage_*.json
+
+# Launcher build output
+launcher/bin/
+launcher/obj/

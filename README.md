@@ -1,10 +1,12 @@
+<p align="center"><img src="assets/logo.png" alt="D3D:Advance Online" width="420"></p>
+
 # DukeAdvance-OnlineRecomp
 
 A native PC build of **Duke Nukem Advance** (GBA, Europe, `AD9P`) made by
 statically recompiling the cartridge with
 [GBARecomp](https://github.com/mstan/gbarecomp), plus PC additions: a native renderer that draws the 3D view at the window's
 own resolution and shape (16:9, 21:9, ...) at 60 frames a second, an in-game
-options menu, fullscreen modes and mouse aim. Online play is in progress.
+options menu, fullscreen modes, mouse aim and online deathmatch.
 
 No game data is in this repository. You need your own cartridge dump and your
 own GBA BIOS dump.
@@ -13,6 +15,26 @@ own GBA BIOS dump.
 |---|---|
 | Duke Nukem Advance (Europe) ROM, 8 MiB | `f01522ee46f5aa821adbba0a97b1a745ff9059f5` |
 | GBA BIOS, 16 KiB | `300c20df6731a33952ded8c436f7f186d25d3492` |
+
+## Download and play
+
+Builds are on the [Releases](https://github.com/SlickAmogus/DukeAdvance-OnlineRecomp/releases)
+page (prereleases for now). Get `DukeAdvance-win64.zip`, extract it anywhere
+and run `DukeAdvanceLauncher.exe`. It asks once for your own cartridge dump and
+GBA BIOS dump (hashes in the table above; a `.zip` holding the `.gba` works
+too) and copies them into the folder; neither is in the download. It also
+holds your online name, the room server, the screen mode and mouse aim, and
+it checks for a newer build every time it opens: **Update** installs it and
+keeps your settings, saves, ROM and BIOS. Everyone in a match needs the same
+build. Click the launcher's background to change its tile.
+
+To make a release: build the game (`.\build.ps1 -RealBios`), write
+`release-notes\<tag>.md`, then `.\tools\release.ps1 -Tag v0.1.0 -Publish`. It
+packs `build\DukeAdvance-win64.zip` (launcher included, ROM and BIOS refused)
+and creates the GitHub prerelease; the page is those notes followed by
+`release-notes\HOW_TO_PLAY.md`. The launcher picks the newest release that
+has that zip. (`build\DukeAdvance.zip` from `tools\package.ps1` is different:
+a private copy for your own PCs with your ROM and BIOS inside.)
 
 ## Layout
 
@@ -195,6 +217,9 @@ original frame rate. Not handled natively yet: mirrors and skies.
 | `tools/scan_seeds.py` | Finds pointer-table functions and RAM-copied ARM routines |
 | `tools/drive.py` | Headless, muted test driver over the debug server |
 | `patches/` | Fixes to apply to the gbarecomp checkout |
+| `launcher/` | The launcher (C#, .NET Framework 4.8): ROM/BIOS, settings, updates |
+| `tools/release.ps1` | Packs and publishes a release without the ROM or BIOS |
+| `assets/` | Logo, and the exe icon made from it |
 
 ## Licensing
 
